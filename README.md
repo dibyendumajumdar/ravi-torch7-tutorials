@@ -17,7 +17,7 @@ Torch7 libraries of [Suravi](https://github.com/dibyendumajumdar/Suravi):
   is installed, it is used instead.
 
 There are no plots and no image display. `1_getstarted` and `5_newmodules/1_dropout.lua` need an `image`
-package with JPEG or PNG support, which Suravi has on Linux if the native libraries were found.
+package with JPEG or PNG support. Suravi has this on Windows, and on Linux if the native libraries were found.
 
 Make the datasets once, then run an example from its own folder:
 
