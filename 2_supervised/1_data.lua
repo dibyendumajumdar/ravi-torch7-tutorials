@@ -102,6 +102,10 @@ trainData = {
    size = function() return trsize end
 }
 
+if opt.size ~= 'extra' then
+   trsize = math.min(trsize, trainData.data:size(1))
+end
+
 -- If extra data is used, we load the extra file, and then
 -- concatenate the two training sets.
 
@@ -111,6 +115,7 @@ trainData = {
 
 if opt.size == 'extra' then
    loaded = torch.load(extra_file,'ascii')
+   trsize = math.min(trsize, trainData.data:size(1) + loaded.X:size(1))
    trdata = torch.Tensor(trsize,3,32,32)
    trdata[{ {1,trainData.data:size(1)} }] = trainData.data
    trdata[{ {trainData.data:size(1)+1,-1} }] = loaded.X:transpose(3,4)
@@ -132,6 +137,7 @@ testData = {
    labels = loaded.y[1],
    size = function() return tesize end
 }
+tesize = math.min(tesize, testData.data:size(1))
 
 ----------------------------------------------------------------------
 print '==> preprocessing data'

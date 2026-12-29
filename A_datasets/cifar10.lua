@@ -29,15 +29,19 @@ trsize = 50000
 tesize = 2000
 
 trainData = {
-   data = torch.Tensor(trsize, 3*32*32),
-   labels = torch.Tensor(trsize),
    size = function() return trsize end
 }
 for i = 0,4 do
    subset = torch.load('cifar-10-batches-t7/data_batch_' .. (i+1) .. '.t7', 'ascii')
-   trainData.data[{ {i*10000+1, (i+1)*10000} }] = subset.data:t()
-   trainData.labels[{ {i*10000+1, (i+1)*10000} }] = subset.labels
+   local n = subset.data:size(2) -- 10000 in the real dataset
+   if i == 0 then
+      trainData.data = torch.Tensor(5*n, 3072)
+      trainData.labels = torch.Tensor(5*n)
+   end
+   trainData.data[{ {i*n+1, (i+1)*n} }] = subset.data:t()
+   trainData.labels[{ {i*n+1, (i+1)*n} }] = subset.labels
 end
+trsize = math.min(trsize, trainData.data:size(1))
 trainData.labels = trainData.labels + 1
 
 subset = torch.load('cifar-10-batches-t7/test_batch.t7', 'ascii')
@@ -47,6 +51,7 @@ testData = {
    size = function() return tesize end
 }
 testData.labels = testData.labels + 1
+tesize = math.min(tesize, testData.data:size(1))
 
 -- resize dataset (if using small version)
 trainData.data = trainData.data[{ {1,trsize} }]

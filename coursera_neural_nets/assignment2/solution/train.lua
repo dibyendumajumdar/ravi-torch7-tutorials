@@ -31,6 +31,8 @@ train_input, train_target, valid_input, valid_target, test_input, test_target, v
 numwords = (#train_input)[1];
 batchsize = (#train_input)[2];
 numbatches = (#train_input)[3];
+-- An optional argument on the command line limits the number of mini-batches.
+numbatches = math.min(numbatches, tonumber(arg and arg[1]) or numbatches);
 
 -- INITIALIZE WEIGHTS AND BIASES.
 word_embedding_weights = torch.randn(vocab_size, numhid1);
