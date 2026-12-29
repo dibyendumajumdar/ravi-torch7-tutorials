@@ -6,3 +6,8 @@ tr-berkeley*
 mnist.t7*
 
 coursera_neural_nets/assignment2/solution_torch_nn/test.lua
+
+# datasets
+extra_*
+cifar-10-batches-t7/
+housenumbers/
